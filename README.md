@@ -22,9 +22,16 @@ All styles live in `styles.css`. Images are in `images/`.
 - **Tablet** (900px and below): 2-column cards; lists, profile, and metrics stack.
 - **Phone** (600px and below): single column, centered wrapping nav, stacked header.
 
-## Current limitations
+## Interactivity (JavaScript phase)
 
-This assignment does not allow `<script>` or `<style>` tags, so the pages are static and show sample data. Controls that would need JavaScript to work (search, rating form, Add to Watchlist, Remove / Mark Watched, profile editing and uploads) were left out on purpose and will be added in a later phase.
+Every page loads the external file `script.js` (no inline or embedded JS). The Browse page has a **Rate an Anime** form with three kinds of input: a `<select>` for the title, a number `<input>` for the 1–10 rating, and a `<textarea>` for an optional note. When the form is submitted, a `submit` event listener:
+
+1. checks the input: the title must be in the list, the rating must be a whole number from 1 to 10, and the note can be at most 300 characters;
+2. adds the rating, or updates it if that title is already rated, then sorts the ratings from highest to lowest;
+3. rebuilds the **My Ratings** table with `createElement` and `textContent`, without reloading the page;
+4. shows a confirmation message that includes the user's note.
+
+User input is shown only through `textContent`, never `innerHTML`, so anything typed into the form is displayed as plain text and can't run as HTML or script.
 
 ## Validation
 

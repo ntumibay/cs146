@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CrunchyRate - Browse</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- External JavaScript: defer waits until the HTML has been parsed. -->
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -64,6 +66,31 @@
       </div>
     </section>
 
+    <section class="panel" aria-labelledby="rate-heading">
+      <h2 id="rate-heading">Rate an Anime</h2>
+      <form id="rating-form" class="rating-form">
+        <label for="anime-title">Anime title</label>
+        <select id="anime-title" required>
+          <option value="">Choose an anime</option>
+          <option>Frieren: Beyond Journey's End</option>
+          <option>Fullmetal Alchemist: Brotherhood</option>
+          <option>Steins;Gate</option>
+          <option>Vinland Saga</option>
+          <option>Haikyu!!</option>
+          <option>Violet Evergarden</option>
+          <option>Cowboy Bebop</option>
+          <option>Spy x Family</option>
+        </select>
+        <!-- Form element 2: number input with built-in range validation. -->
+        <label for="anime-rating">Rating (1–10)</label>
+        <input id="anime-rating" type="number" min="1" max="10" step="1" required>
+        <label for="anime-review">Personal note (optional, not saved)</label>
+        <textarea id="anime-review" maxlength="300" rows="3"></textarea>
+        <button class="button" type="submit">Save Rating</button>
+      </form>
+      <p id="rating-message" role="status"></p>
+    </section>
+
     <section aria-labelledby="my-ratings-heading">
       <h2 id="my-ratings-heading">My Ratings</h2>
       <table class="data-table">
@@ -71,7 +98,7 @@
         <thead>
           <tr><th scope="col">Rank</th><th scope="col">Title</th><th scope="col">Genre</th><th scope="col">Rating</th></tr>
         </thead>
-        <tbody>
+        <tbody id="ratings-body">
           <tr><td>1</td><td>Frieren: Beyond Journey's End</td><td>Fantasy</td><td>10</td></tr>
           <tr><td>2</td><td>Fullmetal Alchemist: Brotherhood</td><td>Action</td><td>9</td></tr>
           <tr><td>3</td><td>Steins;Gate</td><td>Sci-Fi</td><td>8</td></tr>
